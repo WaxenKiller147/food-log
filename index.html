@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- The app may only load its own files, so nothing you log can be sent anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; form-action 'none'; base-uri 'none'">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Food log">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f4f3f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141117" media="(prefers-color-scheme: dark)">
+<title>Food log</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="datebar">
+  <button class="icon" id="prevDay" aria-label="Previous day"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <label class="date"><span id="dateLabel">Today</span><input type="date" id="datePick" aria-label="Choose a date"></label>
+  <button class="icon" id="nextDay" aria-label="Next day"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</header>
+
+<main>
+  <section id="summary" aria-label="Day totals"></section>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tabFood" aria-controls="panel" aria-selected="true">Food</button>
+    <button role="tab" id="tabNutrients" aria-controls="panel" aria-selected="false">Nutrients</button>
+    <button role="tab" id="tabBody" aria-controls="panel" aria-selected="false">Body</button>
+  </div>
+  <section id="panel" role="tabpanel" aria-labelledby="tabFood"></section>
+</main>
+
+<div class="dock"><button class="soft" id="openTrends" disabled>Trends</button><button class="soft" id="scanFood" aria-label="Scan a barcode" disabled></button><button class="primary" id="addFood" disabled>Loading foods…</button></div>
+
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <div class="sheet-head">
+    <button class="text" id="sheetBack">Cancel</button>
+    <h2 id="sheetTitle">Add food</h2>
+    <span class="spacer"></span>
+  </div>
+
+  <div id="views"></div>
+</dialog>
+
+<div id="toast" role="status" hidden></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
